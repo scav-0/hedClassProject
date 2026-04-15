@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">s
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View or add new Rules</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/classificationnav.ejs') %>
+        <h2>View/Update Programme Rules</h2>
+        <%  if(isDefault){%>
+            <h3><cite>No individual rules defined, using default ruleset.</cite></h3>
+            <% } %>
+                <form action="/classification/updateProgrammeRules/<%= programme.id %>" method="POST">
+
+
+                    <input type="hidden" name="programme_id" value="<%= programme.id %>">
+                    <label>Programme:</label><br>
+                    <p>
+                        <%= programme.name %>
+                            <% if (programme.pathway && programme.pathway.trim() !=="" ) { %>
+                                (<%= programme.pathway %>)
+                                    <% } %>
+                    </p>
+                    <br><br>
+
+                    <label>Year 2 Weight (%):</label><br>
+                    <input type="number" id="y2_weight" name="y2_weight" value="<%= rules.y2_weight %>" min="0"
+                        max="100"><br><br>
+
+                    <label>Year 3 Weight (%):</label><br>
+                    <input type="number" id="y3_weight" name="y3_weight" value="<%= rules.y3_weight %>" min="0"
+                        max="100"><br><br>
+
+                    <hr>
+
+                    <label>First Class Boundary:</label><br>
+                    <input type="number" step="1" name="first_boundary" value="<%= rules.first_boundary %>" min="50"
+                        max="90"><br><br>
+
+                    <label>Upper Second Boundary:</label><br>
+                    <input type="number" step="1" name="upper_second_boundary"
+                        value="<%= rules.upper_second_boundary %>" min="40" max="80"><br><br>
+
+                    <label>Lower Second Boundary:</label><br>
+                    <input type="number" step="1" name="lower_second_boundary"
+                        value="<%= rules.lower_second_boundary %>" min="30" max="70"><br><br>
+
+                    <label>Third Boundary:</label><br>
+                    <input type="number" step="1" name="third_boundary" value="<%= rules.third_boundary %>" min="20"
+                        max="60"><br><br>
+
+                    <label>Max Failed Modules:</label><br>
+                    <input type="number" name="max_failed_modules" value="<%= rules.max_failed_modules %>" min="0"
+                        max="10"><br><br>
+
+                    <label>Compensation Allowed:</label><br>
+                    <select name="compensation_allowed">
+                        <option value="1" <%=rules.compensation_allowed ? 'selected' : '' %>>Yes</option>
+                        <option value="0" <%=!rules.compensation_allowed ? 'selected' : '' %>>No</option>
+                    </select><br><br>
+
+                    <label>Compenstation Minimum Mark: </label><br>
+                    <input type="number" step="5" name="compensation_min_mark"
+                        value="<%= rules.compensation_min_mark %>" min="0" max="100"><br><br>
+
+                    <label>Dissertation Minimum Mark:</label><br>
+                    <input type="number" step="5" name="dissertation_min_mark"
+                        value="<%= rules.dissertation_min_mark %>" min="0" max="90"><br><br>
+
+                    <label>Resit Capped:</label><br>
+                    <select name="resit_capped">
+                        <option value="1" <%=rules.resit_capped ? 'selected' : '' %>>Yes</option>
+                        <option value="0" <%=!rules.resit_capped ? 'selected' : '' %>>No</option>
+                    </select><br><br>
+
+                    <label>Resit Capped At:</label><br>
+                    <input type="number" step="5" name="resit_capped_at" value="<%= rules.resit_capped_at %>" min="0"
+                        max="100"> <br><br>
+
+                    <label>Passing Mark</label><br>
+                    <input type="number" step="5" name="pass_mark" value="<%= rules.pass_mark %>" min="0"
+                        max="100"><br><br>
+
+                    <button type="submit">Save Rules</button>
+                </form>
+</body>
+<script>
+    const y2 = document.getElementById('y2_weight');
+    const y3 = document.getElementById('y3_weight');
+
+    y2.addEventListener('input', () => {
+        let val = parseFloat(y2.value) || 0;
+        y3.value = Math.max(0, 100 - val);
+    });
+
+    y3.addEventListener('input', () => {
+        let val = parseFloat(y3.value) || 0;
+        y2.value = Math.max(0, 100 - val);
+    });
+</script>
+
+</html>

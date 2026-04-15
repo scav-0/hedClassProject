@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Programme Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/classificationnav.ejs') %>
+        <h2>
+            <%= programme.name %>
+                <% if (programme.pathway && programme.pathway.trim() !=="" ) { %>
+                    (<%= programme.pathway %>)
+                        <% } %>
+        </h2>
+
+        <a href="/classification/addStudent/<%= programme.id %>" class="button">+ Add Student</a>
+
+        <br><br>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Student Number</th>
+                <th>Classification</th>
+                <th>Status</th>
+                <th>Actions</th>
+                <th></th>
+            </tr>
+
+            <% students.forEach(student=> { %>
+                <tr>
+                    <td>
+                        <%= student.name %>
+                    </td>
+                    <td>
+                        <%= student.student_number %>
+                    </td>
+                    <!-- If student failed - mark red for manual review -->
+                    <td<% if(student.proposed_classification=="Fail"){ %> style="color: red" <%}%>>
+                        
+                        <%= student.proposed_classification || "Not calculated" %>
+                    </td>
+                    <td>
+                        <%= student.classification_status || "Pending" %>
+                    </td>
+                    <td>
+                        <form action="/classification/student/<%= student.id %>" method="GET">
+                            <button type="submit">View</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form action="/classification/deleteStudent/<%= student.id %>" method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this student?')">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+
+        <br>
+
+        <form action="/classification/run/<%= programme.id %>" method="POST">
+            <button type="submit">Run Classification</button>
+        </form>
+</body>
+
+</html>

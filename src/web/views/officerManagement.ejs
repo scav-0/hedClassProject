@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/registrynav.ejs') %>
+    <h2>Manage Classification Officers</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+                <th></th>
+            </tr>
+            <% users.forEach((user)=> { %>
+                <tr>
+                    <td>
+                        <%= user.name %>
+                    </td>
+                    <td>
+                        <cite>
+                            <%= user.email %>
+                        </cite>
+                    </td>
+                    <td class="txtcentre">
+                        <form action="/registry/editOfficers/<%= user.id %>" method="GET">
+                            <button type="submit">Edit</button>
+                        </form>
+                    </td>
+                    <td class="txtcentre">
+                        <form action="/registry/deleteOfficer/<%= user.id %>" method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this officer?')">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }); %>
+        </table>
+        <div>
+            <form action="/registry/addOfficer" method="GET">
+                <button type="submit">Add New Officer</button>
+            </form>
+        </div>
+
+</body>
+
+</html>

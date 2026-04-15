@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfficerAssignment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+<body>
+    <%- include('partials/registrynav.ejs') %>
+    <h2>Assign Officers to Programmes</h2>
+
+<table>
+    <tr>
+        <th>Programme</th>
+        <th>Assigned Officer</th>
+        <th>Action</th>
+    </tr>
+
+    <% programmes.forEach(p => { %>
+        <tr>
+            <td><%= p.programme_name %></td>
+
+            <!-- Is it assigned or not? -->
+            <td>
+                <%= p.user_name ? p.user_name : "Unassigned" %>
+            </td>
+
+            
+            <td>
+
+                <% if(!p.user_id) { %>
+
+                    <!-- If unassigned -> assign -->
+                    <form action="/registry/assignOfficer" method="POST">
+                        <input type="hidden" name="programme_id" value="<%= p.programme_id %>">
+
+                        <select name="user_id" required>
+                            <% users.forEach(u => { %>
+                                <option value="<%= u.id %>"><%= u.name %></option>
+                            <% }) %>
+                        </select>
+
+                        <button type="submit">Assign</button>
+                    </form>
+
+                <% }else { %>
+
+                    <!-- If assigned -> update instead -->
+                    <form action="/registry/assignOfficer" method="POST">
+                        <input type="hidden" name="programme_id" value="<%= p.programme_id %>">
+
+                        <select name="user_id">
+                            <% users.forEach(u => { %>
+                                <option value="<%= u.id %>"
+                                    <%= u.id === p.user_id ? 'selected' : '' %>>
+                                    <%= u.name %>
+                                </option>
+                            <% }) %>
+                        </select>
+
+                        <button type="submit">Update</button>
+                    </form>
+
+                <% } %>
+
+            </td>
+        </tr>
+    <% }) %>
+</table>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/classificationnav.ejs') %>
+        <h2>Add Student</h2>
+
+        <form action="/classification/addStudent/<%= programme.id %>" method="POST">
+
+            <label>Programme:</label>
+            <strong>
+                <%= programme.name %>
+            </strong>
+            <br><br>
+
+            <label>Student Name:</label><br>
+            <input type="text" name="name" required>
+            <br><br>
+
+            <label>Student Number:</label><br>
+            <input type="number" name="student_number" required>
+            <br><br>
+
+            <label>Current Year:</label><br>
+            <select name="current_year" required>
+                <option value="2">Year 2</option>
+                <option value="3">Year 3</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+</body>
+
+</html>

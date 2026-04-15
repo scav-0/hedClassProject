@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registry Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/registrynav.ejs') %>
+
+        <h1>DASHBOARD</h1>
+        <h2><cite>Welcome <%= user.name %></cite></h2>
+        <br>
+
+        <div class="row">
+
+            <div class="col-sm-3">
+                <div class="card fluid totalBoxes">
+                    <h3>Total Programmes</h3>
+                    <p>
+                        <%= stats.total %>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-sm-3">
+                <div class="card fluid totalBoxes">
+                    <h3>Assigned Programmes</h3>
+                    <p>
+                        <%= stats.assigned %>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-sm-3 ">
+                <div class="card fluid totalBoxes">
+                    <h3>Unassigned Programmes</h3>
+                    <p>
+                        <%= stats.unassigned %>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-sm-3">
+                <div class="card fluid totalBoxes">
+                    <h3>Classification Officers</h3>
+                    <p>
+                        <%= stats.officers %>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        </div>
+
+
+</body>
+
+</html>

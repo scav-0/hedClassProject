@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classification Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+  <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+
+  <%- include('partials/classificationnav.ejs') %>
+    <h1>DASHBOARD</h1>
+    <h2><cite>Welcome <%= user.name %></cite></h2>
+    <br>
+
+    <h2> Your Assigned Programmes</h4>
+      <hr><br>
+      <% programmes.forEach((programme, i)=> { %>
+        <div>
+          <h3>
+            <%= programme.name %>
+          </h3>
+          <div class="allGraphs">
+            <div class="pieChart">
+              <h4>Status</h4>
+              <canvas id="pie-<%= i %>"></canvas>
+            </div>
+            <div class="barChart">
+              <h4>Final Classifications</h4>
+              <canvas id="bar-<%= programme.id %>"></canvas>
+            </div>
+          </div>
+        </div>
+        <hr>
+        <% }) %>
+
+          <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+          <script>
+
+            const programmes = <%- JSON.stringify(programmes) %>;//turns programmes into array of information
+            programmes.forEach((p, i) => {
+              const ctx = document.getElementById(`pie-${i}`);
+              new Chart(ctx, {
+                type: 'pie',
+                data: {
+                  labels: ['Approved', 'Overridden', 'Calculated', 'Not Calculated'],
+                  datasets: [{
+                    label: p.name,
+                    data: [p.approved, p.overridden, p.calculated, p.not_calculated],
+                    backgroundColor: ['#4caf50', '#2196f3', '#ff9800', '#f44336']
+                  }]
+                }
+              });
+            });
+
+            const classifications = <%- JSON.stringify(classifications) %>;
+            const classificationsByProgramme = {};
+            classifications.forEach(row => {
+              if (!classificationsByProgramme[row.id]) {
+                classificationsByProgramme[row.id] = { name: row.name, labels: [], data: [] }; //If no data, give label empty data
+              }
+              classificationsByProgramme[row.id].labels.push(row.classification);
+              classificationsByProgramme[row.id].data.push(row.count);
+            });
+
+            const gradeOrder = [
+              'Not Calculated',
+              'Fail',
+              'Third Class Honours',
+              'Lower Second Class',
+              'Upper Second Class',
+              'First Class Honours'
+            ];
+
+            Object.entries(classificationsByProgramme).forEach(([id, prog]) => {
+              const ctx = document.getElementById(`bar-${id}`);
+
+              // Map data to order of grades, defaulting to 0 if empty
+              const orderedData = gradeOrder.map(grade => {
+                const index = prog.labels.indexOf(grade);
+                return index !== -1 ? prog.data[index] : 0;
+              });
+
+              new Chart(ctx, {
+                type: 'bar',
+                data: {
+                  labels: gradeOrder,
+                  datasets: [{
+                    label: 'Number of Students',
+                    data: orderedData,
+                    backgroundColor: '#bdb76b'
+                  }]
+                },
+                options: {
+                  scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                  }
+                }
+              });
+            });
+          </script>
+</body>
+
+</html>

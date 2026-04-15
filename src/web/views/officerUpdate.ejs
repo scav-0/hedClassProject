@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Officers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/registrynav.ejs') %>
+        
+            <h4>Edit Officer</h4>
+        
+        <form action="/registry/editOfficers" method="POST">
+
+            <label>User id:</label>
+            <input type="text" name="id_field" readonly value="<%= user.id %>">
+            <label>Email:</label>
+            <input type="text" name="email_field" readonly value="<%= user.email %>">
+            <label>Officer Name:</label>
+            <input type="text" name="name_field" value="<%= user.name %>">
+            <label>New Password</label>
+            <input type="password" name="password_field" placeholder="Enter New Password">
+
+            <input type="submit" value="update">
+        </form>
+
+</body>
+
+</html>

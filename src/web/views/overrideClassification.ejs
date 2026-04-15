@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Override Classification</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/classificationnav.ejs') %>
+        <form action="/classification/override/<%=result.id%>" method="POST">
+            <p>Current Classification: <%=result.proposed_classification%>
+            </p>
+
+            <label>New Classification:</label>
+            <select name="overridden_classification">
+                <option>First Class Honours</option>
+                <option>Upper Second Class</option>
+                <option>Lower Second Class</option>
+                <option>Third Class Honours</option>
+                <option>Fail</option>
+            </select>
+
+            <label>Reason for Override:</label>
+            <textarea name="reason" required placeholder="Enter reason for override..."></textarea>
+
+            <button type="submit">Confirm Override</button>
+        </form>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/classificationnav.ejs') %>
+        <h2>Your Programmes</h2>
+        <br>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Actions</th>
+                <th></th>
+            </tr>
+            <% programmes.forEach(programme=> { %>
+                <tr>
+                    <td>
+                        <%= programme.name %>
+                            <% if (programme.pathway && programme.pathway.trim() !=="" ) { %>
+                                (<%= programme.pathway %>)
+                                    <% } %>
+                    </td>
+                    <td>
+                        <a href="/classification/programme/<%= programme.id %>">
+                            View Cohort
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/classification/manageRules/<%= programme.id %>">
+                            View Rules
+                        </a>
+                    </td>
+
+                </tr>
+                <% }) %>
+        </table>
+</body>
+
+</html>

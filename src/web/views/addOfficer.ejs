@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Officer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/registrynav.ejs') %>
+
+        <h2>Add New Officer</h2>
+
+        <form action="/registry/addOfficer" method="POST">
+
+            <label>Name:</label><br>
+            <input type="text" name="name" required><br><br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email" required><br><br>
+
+            <label>Password:</label><br>
+            <input type="password" name="password" required><br><br>
+
+            <input type="hidden" name="role" value="classification">
+
+            <button type="submit">Create Officer</button>
+        </form>
+
+        <br>
+
+        <div class="button">
+            <a href="/registry/officerManagement">Back</a>
+        </div>
+</body>
+
+</html>

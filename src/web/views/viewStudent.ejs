@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Individual Students</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/classificationnav.ejs') %>
+        <h2>
+            <%= student.name %>
+        </h2>
+        <p>Student Number: <%= student.student_number %>
+        </p>
+        <p>Year: <%= student.current_year %>
+        </p>
+
+        <h3>Modules</h3>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Mark</th>
+                <th>Credits</th>
+                <th>Year</th>
+            </tr>
+
+            <% modules.forEach(m=> { %>
+                <tr>
+                    <td>
+                        <%= m.name %>
+                    </td>
+                    <td>
+                        <%= m.mark ?? "N/A" %>
+                    </td>
+                    <td>
+                        <%= m.credits %>
+                    </td>
+                    <td>
+                        <%= m.year %>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+
+        <h3>Classification Result</h3>
+
+        <p><strong>Final Average:</strong>
+            <%= result.final_average %>
+        </p>
+        <%if(!student.final_classification){%>
+            <p><strong>Proposed Classification:</strong>
+                <%= result.proposed_classification %>
+            </p>
+            <% }else{%>
+                <p><strong>Final Classification:</strong>
+                    <%= student.final_classification %>
+                </p>
+                <%};%>
+                    <p><strong>Reason:</strong>
+                        <%= result.reason %>
+                    </p>
+                    <% if(student.classification_status=='Calculated' ){%>
+                        <td class="txtcentre">
+
+                            <form action="/classification/approve/<%=result.id%>" method="POST"
+                                onsubmit="return confirm('Are you sure you want to approve this classification?')">
+
+                                <button type="submit">Approve</button>
+                                <textarea name="approval_reason" required
+                                    placeholder="Enter reason for approval..."></textarea>
+                            </form>
+                            <div>
+                                <form action="/classification/override/<%=result.id%>" method="GET">
+                                    <button type="submit">Override</button>
+                                </form>
+                            </div>
+                            <!-- <a href="/classification/override/<%=result.id%>">Override</a> -->
+                        </td>
+                        <% }else{%>
+                            <p><strong>Status:</strong>
+                                <%= student.classification_status %>
+                            </p>
+                            <%};%>
+                        <button onclick="window.print()">Export to PDF</button>
+</body>
+
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <!-- Registry can edit the classification officers etc... -->
+
+    <%- include('partials/registrynav.ejs') %>
+        <h2>Add Programme</h2>
+
+        <form action="/registry/addProgramme" method="POST">
+            <label>Programme Name:</label><br>
+            <input type="text" name="name" required><br><br>
+
+            <label>Academic Year:</label><br>
+            <input type="text" name="academic_year" placeholder="e.g. 2025/2026"><br><br>
+
+            <label>Pathway:</label><br>
+            <input type="text" name="pathway" placeholder="e.g. Software Engineering"><br><br>
+
+            <label>Award Type:</label><br>
+            <select name="award_type">
+                <option value="BSc">BSc</option>
+                <option value="MSc">MSc</option>
+                <option value="PhD">PhD</option>
+            </select><br><br>
+
+            <button type="submit">Create Programme</button>
+        </form>
+
+        <br>
+
+        <div class="button">
+            <a href="/registry/manageProgrammes">Back</a>
+        </div>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Programme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+    <link rel="stylesheet" href="/loginStyle.css">
+</head>
+
+<body>
+    <%- include('partials/registrynav.ejs') %>
+
+        <h2>Edit Programme</h2>
+
+        <form action="/registry/updateProgramme/<%= programme.id %>" method="POST">
+            <table>
+                <tr>
+                    <td><label for="award_type">Award Type</label></td>
+                    <td>
+                        <input type="text" id="award_type" name="award_type" value="<%= programme.award_type %>"
+                            required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="name">Name</label></td>
+                    <td>
+                        <input type="text" id="name" name="name" value="<%= programme.name %>" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="pathway">Pathway</label></td>
+                    <td>
+                        <input type="text" id="pathway" name="pathway" value="<%= programme.pathway %>">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="academic_year">Academic Year</label></td>
+                    <td>
+                        <input type="text" id="academic_year" name="academic_year"
+                            value="<%= programme.academic_year %>" required>
+                    </td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 10px;">
+                <button type="submit">Save Changes</button>
+                <a href="/registry/programmes">
+                    <button type="button">Cancel</button>
+                </a>
+            </div>
+        </form>
+</body>
+
+</html>
